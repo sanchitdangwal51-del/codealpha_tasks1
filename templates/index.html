@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Ask the Graphic Era Hill University FAQ assistant about admissions, fees, courses, exams, and campus services.">
+  <title>GEHU Student FAQ Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Graphic Era Hill University FAQ home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 9.2 12 4l9 5.2-9 5.1L3 9.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M6.5 11.4v4.1c2.9 2.5 8.1 2.5 11 0v-4.1M21 9.3v5.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>Graphic Era Hill University</strong>
+          <span>Student helpdesk</span>
+        </span>
+      </a>
+      <div class="topbar-status"><span class="status-dot"></span> Online assistant</div>
+    </header>
+
+    <section class="chat-card" aria-label="Graphic Era Hill University FAQ chatbot">
+      <div class="chat-heading">
+        <div class="heading-copy">
+          <span class="eyebrow">YOUR CAMPUS, MADE SIMPLE</span>
+          <h1>GEHU Student FAQ Assistant</h1>
+          <p>Quick answers about Graphic Era Hill University and campus life.</p>
+        </div>
+        <button id="clear-chat" class="clear-button" type="button" title="Clear conversation" aria-label="Clear conversation">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Clear chat</span>
+        </button>
+      </div>
+
+      <section id="messages" class="messages" aria-live="polite" aria-relevant="additions text" aria-label="Chat messages">
+        <div class="welcome-row">
+          <div class="bot-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.5v2M5.8 7.2 4.4 5.8M18.2 7.2l1.4-1.4M4 12h16M6.5 12v5.2A2.8 2.8 0 0 0 9.3 20h5.4a2.8 2.8 0 0 0 2.8-2.8V12M9 15.5h.01M15 15.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="message bot-message">
+            <p>Hi there! 👋 I’m your GEHU FAQ assistant. Ask me about admissions, fees, courses, exams, scholarships, or the Dehradun, Bhimtal, and Haldwani campuses.</p>
+            <span class="message-time">Just now</span>
+          </div>
+        </div>
+        <div class="suggestions" aria-label="Suggested questions">
+          <button class="suggestion-chip" type="button" data-question="How do I apply to GEHU?">GEHU admissions</button>
+          <button class="suggestion-chip" type="button" data-question="Where can I check GEHU course fees?">Course fees</button>
+          <button class="suggestion-chip" type="button" data-question="Where can I check my exam results?">Exam results</button>
+          <button class="suggestion-chip" type="button" data-question="Which campuses does GEHU have?">GEHU campuses</button>
+        </div>
+        <div id="typing-indicator" class="typing-row" aria-label="Assistant is typing" hidden>
+          <div class="bot-avatar small-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.5v2M5.8 7.2 4.4 5.8M18.2 7.2l1.4-1.4M4 12h16M6.5 12v5.2A2.8 2.8 0 0 0 9.3 20h5.4a2.8 2.8 0 0 0 2.8-2.8V12M9 15.5h.01M15 15.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="typing-bubble"><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <footer class="composer-area">
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="question-input">Your question</label>
+          <input
+            id="question-input"
+            name="question"
+            type="text"
+            maxlength="500"
+            autocomplete="off"
+            placeholder="Type your question here..."
+            required
+          >
+          <button id="send-button" class="send-button" type="submit" aria-label="Send message">
+            <span>Send</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m21 3-7.2 18-3.9-7.9L2 9.2 21 3Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m21 3-11.1 10.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="privacy-note">
+          Fees, dates, and policies can change. Confirm details on
+          <a href="https://gehu.ac.in/" target="_blank" rel="noopener noreferrer">GEHU's official website</a>
+          or the <a href="https://apply.gehu.ac.in/" target="_blank" rel="noopener noreferrer">admissions portal</a>.
+        </p>
+      </footer>
+    </section>
+    <p class="page-note">Graphic Era Hill University FAQ Assistant <span>·</span> Dehradun · Bhimtal · Haldwani</p>
+  </main>
+</body>
+</html>
